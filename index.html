@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Salomé Jiménez | Desarrolladora de Software</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #050509;
+            color: white;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 8%;
+
+            background-color: rgba(5, 5, 9, 0.95);
+
+            border-bottom: 1px solid #3d1675;
+
+            box-shadow: 0 0 20px rgba(123, 0, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+
+            text-shadow: 0 0 10px #7b00ff;
+        }
+
+        .logo span {
+            color: #00aaff;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu a {
+            color: #ffffff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #00aaff;
+
+            text-shadow: 0 0 10px #008cff;
+        }
+
+        #inicio {
+            min-height: 90vh;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 80px 8%;
+
+            background:
+                radial-gradient(
+                    circle at 80% 50%,
+                    rgba(0, 140, 255, 0.15),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 20% 50%,
+                    rgba(123, 0, 255, 0.15),
+                    transparent 30%
+                );
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .saludo {
+            color: #00aaff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+
+            margin: 15px 0;
+
+            text-shadow:
+                0 0 10px #7b00ff,
+                0 0 25px #006eff;
+        }
+
+        .hero-text h1 span {
+            color: #9d4edd;
+        }
+
+        .hero-text h2 {
+            color: #cfcfcf;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: #bdbdbd;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-principal {
+            background: #006eff;
+            color: white;
+
+            box-shadow:
+                0 0 15px rgba(0, 110, 255, 0.5);
+        }
+
+        .btn-principal:hover {
+            background: #008cff;
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 25px rgba(0, 140, 255, 0.8);
+        }
+
+        .btn-secundario {
+            border: 1px solid #7b00ff;
+            color: white;
+        }
+
+        .btn-secundario:hover {
+            background: #7b00ff;
+
+            box-shadow:
+                0 0 20px rgba(123, 0, 255, 0.6);
+        }
+
+        .foto-container {
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7b00ff,
+                    #006eff
+                );
+
+            padding: 5px;
+
+            box-shadow:
+                0 0 25px rgba(123, 0, 255, 0.6),
+                0 0 45px rgba(0, 110, 255, 0.3);
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 5px solid #050509;
+        }
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo-seccion h2 {
+            font-size: 2.5rem;
+
+            text-shadow:
+                0 0 12px #7b00ff;
+        }
+
+        .titulo-seccion span {
+            color: #00aaff;
+        }
+
+        .sobre-mi {
+            max-width: 900px;
+            margin: auto;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0b0b10,
+                    #12121c
+                );
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            border: 1px solid #4b00b8;
+
+            box-shadow:
+                0 0 25px rgba(106, 0, 255, 0.2);
+        }
+
+        .sobre-mi p {
+            color: #d0d0d0;
+            text-align: justify;
+        }
+
+        .tecnologias {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(150px, 1fr)
+                );
+
+            gap: 20px;
+
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+        .tecnologia {
+            padding: 20px;
+
+            text-align: center;
+
+            background-color: #0c0c12;
+
+            border: 1px solid #3b147a;
+
+            border-radius: 12px;
+
+            transition: 0.3s;
+        }
+
+        .tecnologia:hover {
+            transform: translateY(-5px);
+
+            border-color: #00aaff;
+
+            box-shadow:
+                0 0 20px rgba(0, 140, 255, 0.4);
+        }
+
+        .tecnologia h3 {
+            color: #9d4edd;
+        }
+
+        .proyectos-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(270px, 1fr)
+                );
+
+            gap: 25px;
+        }
+
+        .proyecto {
+            background:
+                linear-gradient(
+                    145deg,
+                    #0b0b10,
+                    #12121c
+                );
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            border: 1px solid #3b147a;
+
+            transition: 0.3s;
+        }
+
+        .proyecto:hover {
+            transform: translateY(-8px);
+
+            border-color: #008cff;
+
+            box-shadow:
+                0 0 20px rgba(0, 140, 255, 0.4);
+        }
+
+        .proyecto h3 {
+            color: #9d4edd;
+
+            margin-bottom: 10px;
+
+            font-size: 1.4rem;
+        }
+
+        .proyecto p {
+            color: #c7c7c7;
+
+            margin-bottom: 20px;
+        }
+
+        .proyecto a {
+            color: #00aaff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .proyecto a:hover {
+            color: white;
+
+            text-shadow:
+                0 0 10px #008cff;
+        }
+
+        .contacto {
+            max-width: 700px;
+
+            margin: auto;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0b0b10,
+                    #12121c
+                );
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            border: 1px solid #4b00b8;
+
+            box-shadow:
+                0 0 25px rgba(106, 0, 255, 0.2);
+        }
+
+        .contacto p {
+            color: #cfcfcf;
+            margin: 15px 0;
+        }
+
+        .contacto a {
+            color: #00aaff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contacto a:hover {
+            color: white;
+
+            text-shadow:
+                0 0 10px #008cff;
+        }
+
+        footer {
+            text-align: center;
+
+            padding: 30px;
+
+            background-color: #07070b;
+
+            border-top: 1px solid #4b00b8;
+
+            color: #999;
+        }
+
+        footer span {
+            color: #9d4edd;
+        }
+
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            #inicio {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .botones {
+                justify-content: center;
+            }
+
+            .foto-container {
+                width: 230px;
+                height: 230px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-text h2 {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            SALOMÉ<span>.DEV</span>
+        </div>
+
+        <div class="menu">
+
+            <a href="#inicio">Inicio</a>
+
+            <a href="#sobre-mi">Sobre mí</a>
+
+            <a href="#tecnologias">Tecnologías</a>
+
+            <a href="#proyectos">Proyectos</a>
+
+            <a href="#contacto">Contacto</a>
+
+        </div>
+
+    </nav>
+
+
+    <section id="inicio">
+
+        <div class="hero-text">
+
+            <div class="saludo">
+                Hola, soy Salomé 👋
+            </div>
+
+            <h1>
+                Desarrolladora
+                <span>de Software</span>
+            </h1>
+
+            <h2>
+                Técnica en Desarrollo de Software
+            </h2>
+
+            <p>
+                Actualmente estudiante de la Tecnología en
+                Análisis y Desarrollo de Software, apasionada
+                por la tecnología y el desarrollo de soluciones.
+            </p>
+
+            <div class="botones">
+
+                <a
+                    href="#proyectos"
+                    class="btn btn-principal"
+                >
+                    Ver proyectos
+                </a>
+
+                <a
+                    href="#contacto"
+                    class="btn btn-secundario"
+                >
+                    Contactarme
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="foto-container">
+
+            <img
+                src="img/salome.jpg"
+                alt="Foto de Salomé Jiménez"
+            >
+
+        </div>
+
+    </section>
+
+
+    <section id="sobre-mi">
+
+        <div class="titulo-seccion">
+
+            <h2>
+                Sobre <span>mí</span>
+            </h2>
+
+        </div>
+
+        <div class="sobre-mi">
+
+            <p>
+                Técnica en Desarrollo de Software del SENA y
+                actualmente estudiante de la Tecnología en
+                Análisis y Desarrollo de Software.
+
+                Cuento con conocimientos en bases de datos
+                utilizando MySQL, además tengo manejo de Python,
+                PHP, JavaScript, HTML y CSS.
+
+                Me caracterizo por el trabajo en equipo,
+                el cumplimiento de entregas, la resolución
+                de problemas y la capacidad de trabajar
+                bajo presión.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section id="tecnologias">
+
+        <div class="titulo-seccion">
+
+            <h2>
+                Mis <span>tecnologías</span>
+            </h2>
+
+        </div>
+
+        <div class="tecnologias">
+
+            <div class="tecnologia">
+                <h3>Python</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>Java</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>PHP</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>JavaScript</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>HTML</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>CSS</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>MySQL</h3>
+            </div>
+
+            <div class="tecnologia">
+                <h3>Git / GitHub</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="proyectos">
+
+        <div class="titulo-seccion">
+
+            <h2>
+                Mis <span>proyectos</span>
+            </h2>
+
+        </div>
+
+        <div class="proyectos-container">
+
+            <div class="proyecto">
+
+                <h3>
+                    Psiclepio
+                </h3>
+
+                <p>
+                    Página web enfocada en la psicología
+                    institucional.
+                </p>
+
+            </div>
+
+
+            <div class="proyecto">
+
+                <h3>
+                    Nortecorp S.A.S
+                </h3>
+
+                <p>
+                    Firma interdisciplinaria que articula
+                    arquitectura, ingeniería civil y derecho
+                    administrativo.
+                </p>
+
+                <a
+                    href="https://nortecorpsas.co/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver proyecto →
+                </a>
+
+            </div>
+
+
+            <div class="proyecto">
+
+                <h3>
+                    YR Maison
+                </h3>
+
+                <p>
+                    Tienda de ropa y perfumes.
+                </p>
+
+                <a
+                    href="https://maison-yr.pages.dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver proyecto →
+                </a>
+
+            </div>
+
+
+            <div class="proyecto">
+
+                <h3>
+                    InfoClaro
+                </h3>
+
+                <p>
+                    Noticiero global con información y noticias
+                    de actualidad.
+                </p>
+
+                <a
+                    href="https://infoclaro.net/en/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver proyecto →
+                </a>
+
+            </div>
+
+
+            <div class="proyecto">
+
+                <h3>
+                    Argentina al Día
+                </h3>
+
+                <p>
+                    Noticiero enfocado en información y
+                    actualidad de Argentina.
+                </p>
+
+                <a
+                    href="https://argentinaaldia.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver proyecto →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="contacto">
+
+        <div class="titulo-seccion">
+
+            <h2>
+                <span>Contacto</span>
+            </h2>
+
+        </div>
+
+        <div class="contacto">
+
+            <p>
+                ¿Tienes un proyecto o quieres contactarme?
+            </p>
+
+            <p>
+                📧
+                <a
+                    href="mailto:jimenezcirosalome7.4@gmail.com"
+                >
+                    jimenezcirosalome7.4@gmail.com
+                </a>
+            </p>
+
+            <p>
+                💻
+                <a
+                    href="https://github.com/jimenezcirosalome74-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver mi GitHub
+                </a>
+            </p>
+
+            <p>
+                📄
+                <a
+                    href="CV-Salome.pdf"
+                    target="_blank"
+                >
+                    Ver mi CV
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            Salomé Jiménez Ciro
+            <span>© 2026</span>
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+
+
+
+
